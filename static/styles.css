@@ -1,0 +1,114 @@
+:root {
+  --bg: #0e1117;
+  --card: #161b22;
+  --text: #e6edf3;
+  --muted: #9da7b3;
+  --primary: #7c5cff;
+  --danger: #ff6b6b;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Segoe UI, Roboto, sans-serif;
+  background: linear-gradient(145deg, #090c12, #0f1420);
+  color: var(--text);
+}
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+header h1 { margin: 0; font-size: 2.3rem; }
+header p { color: var(--muted); }
+.card {
+  background: var(--card);
+  border: 1px solid #2a3140;
+  border-radius: 16px;
+  padding: 1.2rem;
+  margin-top: 1rem;
+}
+label { display: block; margin-bottom: 0.4rem; }
+textarea, input[type="range"] { width: 100%; }
+textarea {
+  background: #0f141c;
+  color: var(--text);
+  border: 1px solid #323a4a;
+  border-radius: 12px;
+  padding: 0.8rem;
+}
+.range-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+button, .btn, .btn-secondary {
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem 1.1rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button, .btn {
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+}
+.btn-secondary {
+  background: #293043;
+  color: #d6dbe7;
+}
+.error { color: var(--danger); }
+.hidden { display: none; }
+.progress-track {
+  width: 100%;
+  height: 13px;
+  background: #222a38;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #6d4fff, #9f88ff);
+  transition: width 0.3s;
+}
+#thumbnail {
+  margin-top: 0.8rem;
+  width: min(100%, 420px);
+  border-radius: 10px;
+  border: 1px solid #384155;
+}
+#videoPlayer {
+  margin-top: 0.6rem;
+  width: 100%;
+  border-radius: 10px;
+}
+.gallery-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+.gallery-item {
+  background: #111722;
+  border: 1px solid #2d3547;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.gallery-item img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  display: block;
+}
+.gallery-item .meta {
+  padding: 0.7rem;
+  font-size: 0.9rem;
+}

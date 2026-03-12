@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameForge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>FrameForge</h1>
+      <p>Create AI-powered videos from a text idea in seconds.</p>
+    </header>
+
+    <section class="card controls">
+      <label for="prompt">Describe your video idea</label>
+      <textarea id="prompt" rows="4" placeholder="A futuristic city at sunrise with flying cars..."></textarea>
+
+      <div class="range-grid">
+        <div>
+          <label for="duration">Duration: <span id="durationValue">10</span>s</label>
+          <input id="duration" type="range" min="10" max="30" step="10" value="10" />
+        </div>
+        <div>
+          <label for="fps">FPS: <span id="fpsValue">6</span></label>
+          <input id="fps" type="range" min="6" max="24" step="6" value="6" list="fpsMarks" />
+          <datalist id="fpsMarks">
+            <option value="6"></option>
+            <option value="12"></option>
+            <option value="24"></option>
+          </datalist>
+        </div>
+      </div>
+
+      <button id="generateBtn">Generate Video</button>
+      <p id="error" class="error hidden"></p>
+    </section>
+
+    <section class="card progress-card">
+      <h2>Generation Progress</h2>
+      <p id="progressText">Waiting for a new request...</p>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <div id="thumbWrap" class="hidden">
+        <h3>First Frame Preview</h3>
+        <img id="thumbnail" alt="First generated frame" />
+      </div>
+    </section>
+
+    <section class="card result">
+      <h2>Final Video</h2>
+      <video id="videoPlayer" controls class="hidden"></video>
+      <a id="downloadBtn" class="btn hidden" download>Download MP4</a>
+    </section>
+
+    <section class="card gallery">
+      <div class="gallery-head">
+        <h2>Previous Generations</h2>
+        <button id="refreshGallery" class="btn-secondary">Refresh</button>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
